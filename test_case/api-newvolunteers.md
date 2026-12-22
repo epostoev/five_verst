@@ -14,8 +14,8 @@
 | TC-001 | Валидный запрос | `{"url":"terrazauralye","date":"04.01.2025"}` | 200 | JSON с данными |
 | TC-002 | Валидный запрос c несуществующим парком | `{"url":"terrazauralye_1","date":"04.01.2025"}` | 200 | Пустой JSON |
 | TC-003 | Дата без данных | `{ "url": "terrazauralye", "date": "" }` | 400 | `{` <br> `  "errorCode": -1,` <br> `  "errorMessage": "parsing time \"\" as \"02.01.2006\": cannot parse \"\" as \"02\"",` <br> `  "result": {}` <br> `}` |
-| TC-004 | URL без данных | `{"url":"","date":"04.01.2025"}` | 200 | `{` <br> `  "errorCode": -1, ` <br> `   "errorMessage": "Key: 'NewcomersRequest.URL' Error:Field validation for 'URL' failed on the 'required' tag",` <br> `  "result": {}` <br> `}`  |
-| TC-005 | Дата без данных, URL без данных | `{"url":"","date":""}` | 200 | Пустой список `[]` |
+| TC-004 | URL без данных | `{"url":"","date":"04.01.2025"}` | 400 | `{` <br> `  "errorCode": -1, ` <br> `   "errorMessage": "Key: 'NewcomersRequest.URL' Error:Field validation for 'URL' failed on the 'required' tag",` <br> `  "result": {}` <br> `}`  |
+| TC-005 | Дата без данных, URL без данных | `{"url":"","date":""}` | 400 | `{` <br> `  "errorCode": -1, ` <br> `  "errorMessage": "parsing time \"\" as \"02.01.2006\": cannot parse \"\" as \"02\"",  ` <br> `  "result": {}  `  <br> `}  ` |
 
 ## Негативные кейсы (валидация)
 
